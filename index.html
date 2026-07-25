@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Визуализация критических данных</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Индикатор прокрутки -->
+  <div class="progress"><span class="progress__bar"></span></div>
+
+  <header class="nav" id="nav">
+    <a class="nav__logo" href="#">
+      <span class="nav__mark" aria-hidden="true"></span>
+      NEURO<i>GRID</i>
+    </a>
+
+    <nav class="nav__links">
+      <a class="is-active" href="#s1">Платформа</a>
+      <a href="#s2">Инновации</a>
+      <a href="#s3">Вопросы</a>
+    </nav>
+
+    <div class="nav__auth">
+      <a class="nav__login" href="#">Войти</a>
+      <a class="nav__cta" href="#">Регистрация</a>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================================
+         HERO: sticky-сцена высотой в несколько экранов.
+         Планы по глубине (z-index):
+           0  canvas — созвездие, кристаллы, потоки, AI-ядро
+           2  гигантское слово-подложка и панели телеметрии
+           3  подписи модулей (DOM, позиционируются из scene.js)
+           4  читаемый текст и кнопки
+         Всю раскадровку двигают CSS-переменные --p / --e / --out.
+         ========================================================= -->
+    <section class="hero-scene" id="heroScene">
+      <div class="hero" id="hero">
+
+        <canvas class="hero__canvas" id="scene" aria-hidden="true"></canvas>
+
+        <!-- самый дальний план -->
+        <div class="ghost" aria-hidden="true">ANALYTICS</div>
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="hero__grain" aria-hidden="true"></div>
+
+        <!-- Панели телеметрии: висят по бокам, разлетаются при прокрутке -->
+        <div class="card card--left" aria-hidden="true">
+          <div class="card__head">
+            <b>CONVERSION</b><span class="chip">30 дней</span>
+          </div>
+          <div class="card__value">+34<i>%</i></div>
+          <svg class="card__chart" viewBox="0 0 240 80" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="areaV" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#a86bff" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#a86bff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="card__area" d="M0,66 C28,62 44,44 68,48 C94,52 106,26 134,30 C162,34 176,12 204,9 L240,5 L240,80 L0,80 Z" fill="url(#areaV)"/>
+            <path class="card__line card__line--violet" d="M0,66 C28,62 44,44 68,48 C94,52 106,26 134,30 C162,34 176,12 204,9 L240,5"/>
+          </svg>
+          <div class="card__axis"><span>W1</span><span>W2</span><span>W3</span><span>W4</span></div>
+        </div>
+
+        <div class="card card--right" aria-hidden="true">
+          <div class="card__head">
+            <b>USER ENGAGEMENT</b><span class="dot"></span>
+          </div>
+          <div class="card__value card__value--cyan">92<i>%</i></div>
+          <div class="bars">
+            <span style="--h:38%"></span><span style="--h:64%"></span>
+            <span style="--h:47%"></span><span style="--h:82%"></span>
+            <span style="--h:58%"></span><span style="--h:95%"></span>
+            <span style="--h:71%"></span>
+          </div>
+          <div class="card__foot">[ CRM LOGS · REALTIME ]</div>
+        </div>
+
+        <!-- Подписи узлов. Координаты каждый кадр проставляет scene.js,
+             чтобы текст точно держался за свой кристалл. -->
+        <div class="nodes" id="nodes" aria-hidden="true">
+          <span class="node" data-key="data"><b>DATA</b><b>SILOS</b></span>
+          <span class="node" data-key="crm"><b>CRM</b></span>
+          <span class="node" data-key="web"><b>WEB</b></span>
+          <span class="node" data-key="bots"><b>BOTS</b></span>
+          <span class="node node--core" data-key="core"><b>AI CORE</b></span>
+        </div>
+
+        <div class="hero__inner">
+          <p class="hero__eyebrow"><span>[</span> Данные · Аналитика · Автоматизация <span>]</span></p>
+
+          <h1 class="hero__title">
+            <span class="line" style="--dir:-1">
+              <span class="word" style="--i:0"><span>ВИЗУАЛИЗАЦИЯ</span></span>
+            </span>
+            <span class="line" style="--dir:1">
+              <span class="word" style="--i:1"><span>КРИТИЧЕСКИХ</span></span><span class="word accent" style="--i:2"><span>ДАННЫХ.</span></span>
+            </span>
+          </h1>
+
+          <p class="hero__sub">
+            Полный контроль и CRM-аналитика под ключ: собираем разрозненные
+            источники в одно ядро и показываем то, что влияет на выручку.
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#s1">[ Начать проект <i>→</i> ]</a>
+            <a class="btn btn--ghost" href="#s1">[ Обсудить в Telegram ]</a>
+          </div>
+        </div>
+
+        <div class="hero__hint" aria-hidden="true">
+          <span class="hero__hint-line"></span>
+          Прокрутите вниз
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Пустые блоки: длина страницы + проверка анимации прокрутки ===== -->
+    <section class="section" id="s1">
+      <div class="section__wrap reveal">
+        <span class="section__num">01</span>
+        <h2>Блок-заполнитель</h2>
+        <p>Здесь будет контент. Секция проявляется при прокрутке — эффект работает независимо от hero-анимации.</p>
+        <div class="grid">
+          <div class="tile reveal" style="--d:.05s"></div>
+          <div class="tile reveal" style="--d:.12s"></div>
+          <div class="tile reveal" style="--d:.19s"></div>
+          <div class="tile reveal" style="--d:.26s"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="s2">
+      <div class="section__wrap reveal">
+        <span class="section__num">02</span>
+        <h2>Блок-заполнитель</h2>
+        <p>Пустой блок для проверки длины страницы и плавности скролла.</p>
+        <div class="grid grid--2">
+          <div class="tile tall reveal" style="--d:.05s"></div>
+          <div class="tile tall reveal" style="--d:.15s"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="s3">
+      <div class="section__wrap reveal">
+        <span class="section__num">03</span>
+        <h2>Блок-заполнитель</h2>
+        <p>Ещё один пустой блок.</p>
+        <div class="grid">
+          <div class="tile reveal" style="--d:.05s"></div>
+          <div class="tile reveal" style="--d:.12s"></div>
+          <div class="tile reveal" style="--d:.19s"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--last" id="s4">
+      <div class="section__wrap reveal">
+        <span class="section__num">04</span>
+        <h2>Конец демо</h2>
+        <p>Прокрутите наверх — вся hero-сцена отыграется в обратную сторону.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/scene.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
